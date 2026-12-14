@@ -56,5 +56,22 @@ jobs:
       - name: Verify dist
         run: pnpm run verify:dist
 
+      - name: Test MCP server
+        run: pnpm run test:mcp
+
       - name: Publish
         run: npm publish --access public
+
+      - name: Publish MCP server
+        working-directory: mcp
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if ! npm view dak-krds-mcp name >/dev/null 2>&1; then
+            echo "::warning::dak-krds-mcp 가 npm 에 아직 없습니다. 첫 배포는 직접 해야 합니다."
+            exit 0
+          fi
+          if npm view "dak-krds-mcp@${VERSION}" version >/dev/null 2>&1; then
+            echo "dak-krds-mcp@${VERSION} 은 이미 배포돼 있습니다."
+            exit 0
+          fi
+          npm publish --access public

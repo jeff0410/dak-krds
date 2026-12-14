@@ -16,6 +16,22 @@ GitHub Release 를 발행하면 `.github/workflows/release.yml` 이 npm 에 자�
 
 4. 워크플로가 태그와 버전 일치를 확인하고 typecheck · lint · test · build · 산출물 검증을 거쳐 배포합니다.
 
+## MCP 서버 (`dak-krds-mcp`)
+
+`mcp/` 폴더의 별도 패키지입니다. 같은 릴리스에서 `dak-krds` 다음에 같은 버전으로 배포됩니다.
+빌드가 `mcp/package.json` 버전을 맞추므로 따로 올리지 않습니다.
+
+- 해당 버전이 이미 npm 에 있으면 건너뜁니다.
+- 패키지가 npm 에 아예 없으면 건너뜁니다. OIDC 로는 새 패키지를 만들 수 없어서, 첫 배포는 직접 합니다.
+
+  ```bash
+  pnpm run build
+  cd mcp && npm login && npm publish --access public
+  ```
+
+- 첫 배포 뒤 npmjs.com 의 `dak-krds-mcp` 설정에서 Trusted Publisher 를 `dak-krds` 와 같은 값
+  (저장소 `jeff0410/dak-krds`, 워크플로 `release.yml`)으로 등록해야 자동 배포가 동작합니다.
+
 ## 배포 확인
 
 ```bash
