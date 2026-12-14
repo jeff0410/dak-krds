@@ -1,87 +1,34 @@
 # NPM 배포 가이드
 
-## 사전 준비
+GitHub Release 를 발행하면 `.github/workflows/release.yml` 이 npm 에 자동 배포합니다.
+로컬에서 `npm publish` 를 직접 실행하지 않습니다.
 
-1. **NPM 계정 생성**
-   - https://www.npmjs.com/ 에서 계정 생성
-   - 이메일 인증 완료
+## 절차
 
-2. **NPM 로그인**
+1. 배포할 변경이 `main` 에 병합돼 있고, `package.json` 버전이 배포하려는 값인지 확인합니다.
+   버전은 PR 마다 patch 가 1씩 오릅니다. ([AI_RULES 7](docs/AI_RULES.md#7-버전-자동-증가))
+2. `CHANGELOG.md` 에 해당 버전 항목이 있는지 확인합니다.
+3. GitHub 에서 Release 를 발행합니다. 태그는 `v<package.json version>` 입니다.
+
    ```bash
-   npm login
+   gh release create v1.0.16 --target main --title v1.0.16 --notes-file notes.md
    ```
 
-## 배포 단계
+4. 워크플로가 태그와 버전 일치를 확인하고 typecheck · lint · test · build · 산출물 검증을 거쳐 배포합니다.
 
-### 1. 버전 업데이트
-
-패키지 버전을 업데이트합니다:
+## 배포 확인
 
 ```bash
-# 패치 버전 (0.1.0 -> 0.1.1)
-pnpm version patch
-
-# 마이너 버전 (0.1.0 -> 0.2.0)
-pnpm version minor
-
-# 메이저 버전 (0.1.0 -> 1.0.0)
-pnpm version major
+npm view dak-krds version
 ```
 
-### 2. 빌드 확인
+레지스트리 반영까지 몇 분 걸릴 수 있습니다.
 
-배포 전에 항상 빌드를 실행하여 오류가 없는지 확인합니다:
+## 알아둘 것
 
-```bash
-pnpm run build
-```
+- 태그와 `package.json` 버전이 다르면 워크플로가 실패하고 배포되지 않습니다.
+- 인증은 npm OIDC Trusted Publisher 입니다. `NPM_TOKEN` 을 만들거나 저장하지 않습니다.
+- 워크플로 파일명 `release.yml` 은 npm 쪽 설정에 등록돼 있습니다. 이름을 바꾸면 npm 설정도 바꿔야 합니다.
+- 배포 후에는 실제로 설치해 쓰는 앱에서 한 번 확인합니다. 저장소 안의 검사는 설치 경로를 지나지 않습니다.
 
-### 3. 배포
-
-NPM에 패키지를 배포합니다:
-
-```bash
-npm publish --access public
-```
-
-> 처음 배포하는 경우 `--access public` 플래그가 필요합니다.
-
-### 4. 배포 확인
-
-배포가 완료되면 다음 명령으로 확인할 수 있습니다:
-
-```bash
-npm view dak-krds
-```
-
-## 테스트
-
-배포 후 다른 프로젝트에서 테스트:
-
-```bash
-# 새 프로젝트 생성
-mkdir test-dak-krds
-cd test-dak-krds
-pnpm init
-pnpm add dak-krds react react-dom
-
-# 사용 테스트
-```
-
-## 업데이트 주기
-
-- 버그 수정: 패치 버전
-- 새 기능 추가: 마이너 버전
-- Breaking changes: 메이저 버전
-
-## 체크리스트
-
-배포 전 확인사항:
-
-- [ ] 모든 테스트 통과
-- [ ] README.md 업데이트
-- [ ] CHANGELOG.md 업데이트 (선택사항)
-- [ ] 버전 번호 업데이트
-- [ ] 빌드 성공 확인
-- [ ] package.json의 정보 확인
-- [ ] Git 커밋 및 태그
+자세한 규칙은 [docs/AI_RULES.md 8절](docs/AI_RULES.md#8-릴리즈--npm-배포)에 있습니다.
