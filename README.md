@@ -76,6 +76,14 @@ import 'dak-krds/styles.css';
 
 이 경우 사용하지 않는 컴포넌트의 CSS 까지 모두 포함됩니다.
 
+### Next.js
+
+App Router 의 서버 컴포넌트(`page.tsx` · `layout.tsx`)에서 바로 import 할 수 있습니다.
+모든 컴포넌트가 클라이언트 컴포넌트로 배포되므로 `"use client"` 를 직접 붙일 필요가 없습니다.
+
+---
+이 경우 사용하지 않는 컴포넌트의 CSS 까지 모두 포함됩니다.
+
 ---
 
 ## 빠른 시작

@@ -3,6 +3,16 @@
 이 문서는 사용자에게 영향이 있는 변경만 적습니다.
 버전 규칙은 [유의적 버전](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.0.17
+
+### 고침
+
+Next.js App Router 의 서버 컴포넌트에서 import 하면 빌드가 실패하던 문제를 고쳤습니다.
+배포 파일에 `"use client"` 가 빠져 있어, 쓰는 쪽에서 파일마다 직접 `"use client"` 를
+붙여야 했습니다.
+
+이제 `page.tsx` · `layout.tsx` 에서 바로 import 해도 됩니다.
+
 ## 1.0.16
 
 ### 고침

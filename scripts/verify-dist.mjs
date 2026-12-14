@@ -151,6 +151,15 @@ check(
 	`${jsFiles.length}개 — 단일 번들이면 트리셰이킹이 안 된다`,
 );
 
+const withoutUseClient = files.filter(
+	(f) => /\.(mjs|cjs)$/.test(f) && !read(f).startsWith('"use client"'),
+);
+check(
+	'모든 모듈이 "use client" 로 시작한다',
+	withoutUseClient.length === 0,
+	`${withoutUseClient.length}개 누락 — Next.js 서버 컴포넌트에서 import 하면 빌드가 깨진다`,
+);
+
 for (const { label, ok, detail } of checks) {
 	console.log(`  ${ok ? "✓" : "✗"} ${label}${detail ? ` (${detail})` : ""}`);
 }

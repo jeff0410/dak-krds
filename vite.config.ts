@@ -14,6 +14,7 @@ import dts from "vite-plugin-dts";
 import { libInjectCss } from "vite-plugin-lib-inject-css";
 
 const FONT = "PretendardGOVVariable.woff2";
+const USE_CLIENT = '"use client";';
 
 // 소비자가 설치하는 것은 번들에 넣지 않는다.
 // peerDependencies 와 dependencies 를 그대로 외부 모듈로 둔다.
@@ -99,6 +100,7 @@ export default defineConfig({
 				{
 					format: "es",
 					dir: "dist",
+					banner: USE_CLIENT,
 					preserveModules: true,
 					preserveModulesRoot: "src",
 					entryFileNames: "[name].mjs",
@@ -107,6 +109,7 @@ export default defineConfig({
 				{
 					format: "cjs",
 					dir: "dist",
+					banner: USE_CLIENT,
 					preserveModules: true,
 					preserveModulesRoot: "src",
 					entryFileNames: "[name].cjs",
