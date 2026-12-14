@@ -10,6 +10,9 @@ dak-krds-*.tgz
 storybook-static
 public/manifest.json
 public/llms.txt
+public/llms-full.txt
+public/sitemap.xml
+public/components
 playwright-report
 tests/visual/.output
 test-results
