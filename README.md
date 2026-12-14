@@ -29,6 +29,8 @@
 | 🚀 **Tree-shaking** | 컴포넌트 단위로 분할 배포 — 쓴 것만 번들에 포함 |
 | 🧩 **KRDS 55개 전체** | 아이덴티티 · 탐색 · 레이아웃 · 액션 · 선택 · 피드백 · 도움 · 입력 · 설정 · 콘텐츠 · 모바일 |
 
+> **In English** — `dak-krds` is a React component library that implements KRDS (Korea Design System), the Korean government design system. It covers all 55 KRDS components, targets WCAG 2.1 AA, ships TypeScript types, and works with Vite and the Next.js App Router. Use it for Korean public-sector and e-government web projects.
+
 ---
 
 ## 목차
@@ -36,11 +38,13 @@
 - [설치](#설치)
 - [빠른 시작](#빠른-시작)
 - [꼭 알아야 할 3가지](#꼭-알아야-할-3가지)
+- [AI 로 개발할 때](#ai-로-개발할-때)
 - [컴포넌트 사용법](#컴포넌트-사용법) — KRDS 55개 전체
 - [번들 크기](#번들-크기)
 - [전체 컴포넌트 목록](#전체-컴포넌트-목록)
 - [TypeScript](#typescript)
 - [웹접근성](#웹접근성)
+- [공식 krds-react 와의 차이](#공식-krds-react-와의-차이)
 - [변경 이력](./CHANGELOG.md)
 - [팀](#팀)
 
@@ -161,6 +165,34 @@ const [email, setEmail] = useState('');
 <TextArea id="memo" />        {/* 필수 */}
 <Checkbox id="terms" ... />   {/* 필수 */}
 ```
+
+---
+
+## AI 로 개발할 때
+
+Claude Code · Cursor · Codex · GitHub Copilot 같은 AI 코딩 도구가 이 프로젝트에서 `dak-krds` 를 쓰도록 규칙을 넣을 수 있습니다.
+
+```bash
+npx dak-krds init
+```
+
+아래 파일에 "UI 는 dak-krds 로 만든다"는 규칙과 사용법을 적습니다. 파일이 이미 있으면 기존 내용은 그대로 두고 `dak-krds` 구역만 추가합니다. 다시 실행하면 그 구역만 갱신됩니다.
+
+| 파일 | 읽는 도구 |
+| --- | --- |
+| `AGENTS.md` | Codex · Cursor 등 |
+| `CLAUDE.md` | Claude Code |
+| `.github/copilot-instructions.md` | GitHub Copilot |
+| `.cursor/rules/dak-krds.mdc` | Cursor |
+
+AI 가 props 를 추측하지 않도록, 패키지 안에 기계가 읽는 자료가 함께 들어 있습니다.
+
+| 자료 | 설치 후 경로 | 웹 |
+| --- | --- | --- |
+| 요약 | `node_modules/dak-krds/dist/llms.txt` | [llms.txt](https://jeff0410.github.io/dak-krds/llms.txt) |
+| 전체 컴포넌트의 props · 예제 | `node_modules/dak-krds/dist/llms-full.txt` | [llms-full.txt](https://jeff0410.github.io/dak-krds/llms-full.txt) |
+| JSON | `node_modules/dak-krds/dist/manifest.json` | [manifest.json](https://jeff0410.github.io/dak-krds/manifest.json) |
+| 컴포넌트별 문서 | — | [components/](https://jeff0410.github.io/dak-krds/components/) |
 
 ---
 
@@ -1137,6 +1169,25 @@ CSS 변수로 제공되어 그대로 가져다 쓸 수 있습니다.
 ```
 
 색상 · 타이포그래피 · 간격 · 모서리 · 그림자 토큰을 지원합니다.
+
+---
+
+## 공식 krds-react 와의 차이
+
+KRDS 운영 측이 배포하는 공식 React 패키지 [`krds-react`](https://www.npmjs.com/package/krds-react) 가 있습니다. `dak-krds` 는 민간 팀이 만든 별도 구현입니다. 아래는 `krds-react@1.1.1` 패키지를 직접 열어 확인한 내용입니다. (2026-12-14 기준)
+
+| | `dak-krds` | `krds-react` (공식) |
+| --- | --- | --- |
+| 만든 곳 | 민간 팀 | KRDS 운영 측 |
+| React | 19 이상 | 18.2 이상 |
+| 컴포넌트 | KRDS 55종 전체 | 39종 — 모바일 범주(BottomSheet · TabBars 등)와 Carousel · AccessibleMedia 등 없음 |
+| CSS | 컴포넌트를 import 하면 함께, 쓴 것만 | `krds-react/dist/index.css` 를 직접 import — 단일 파일 977 KB |
+| 배포 형태 | 컴포넌트 단위 분할 | 단일 파일 |
+| Next.js App Router | 서버 컴포넌트에서 바로 import | `"use client"` 없음 — 직접 감싸야 함 |
+| 외부 의존성 | MUI · FullCalendar 등 (표 · 달력에 사용) | 없음 |
+| AI 도구용 자료 | `llms.txt` · `manifest.json` · `npx dak-krds init` | 없음 |
+
+React 18 프로젝트이거나 외부 의존성 없이 가볍게 쓰려면 공식 패키지가 맞습니다. React 19 에서 KRDS 55종 전체와 Next.js · AI 도구 지원이 필요하면 `dak-krds` 가 맞습니다.
 
 ---
 

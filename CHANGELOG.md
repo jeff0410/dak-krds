@@ -3,6 +3,30 @@
 이 문서는 사용자에게 영향이 있는 변경만 적습니다.
 버전 규칙은 [유의적 버전](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.0.19
+
+### 더함
+
+AI 코딩 도구가 `dak-krds` 를 쓰도록 프로젝트에 규칙을 넣는 명령이 생겼습니다.
+
+```bash
+npx dak-krds init
+```
+
+`AGENTS.md` · `CLAUDE.md` · `.github/copilot-instructions.md` · `.cursor/rules/dak-krds.mdc` 에
+사용 규칙을 적습니다. 기존 내용은 건드리지 않고 `dak-krds` 구역만 관리합니다.
+
+패키지에 `llms.txt` 와 `llms-full.txt` 가 들어갑니다. `llms-full.txt` 는 전체 컴포넌트의
+props 와 예제를 한 파일에 담은 것으로, 설치 후 `node_modules/dak-krds/dist/llms-full.txt` 에
+있습니다. `manifest.json` 의 예제도 14개에서 59개로 늘었습니다.
+
+- <https://jeff0410.github.io/dak-krds/components/> — 컴포넌트별 문서 페이지
+- <https://jeff0410.github.io/dak-krds/llms-full.txt>
+
+### 고침
+
+`llms.txt` 가 npm 패키지에 실제로는 들어가지 않던 문제를 고쳤습니다.
+
 ## 1.0.18
 
 ### 고침
