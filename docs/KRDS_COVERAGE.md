@@ -2,7 +2,7 @@
 
 출처: [KRDS 컴포넌트 요약](https://www.krds.go.kr/html/site/component/component_summary.html)
 기준 버전: `dak-krds@0.1.19`
-최종 확인: 2026-08-12
+최종 확인: 2026-12-14
 
 **전체 55개 중 55개 구현 (100%)**
 
@@ -99,7 +99,7 @@
 | ✅ | 맥락적 도움말 | Contextual help | `ContextualHelp` — i/? 유형, 팝오버 6방향 |
 | ✅ | 코치마크 | Coach mark | `CoachMark` — 스포트라이트, 단계 분수 표기 |
 | ✅ | 툴팁 | Tooltip | `Tooltip` |
-| ✅ | 음성지원 | TTS | `TextToSpeech` — Web Speech API, 미지원 시 미표시 |
+| ✅ | 음성지원 | TTS | `TextToSpeech` — 원형 아이콘 버튼 · 크기 3종 · Web Speech API, 미지원 시 미표시 |
 
 ## 입력 (Input)
 

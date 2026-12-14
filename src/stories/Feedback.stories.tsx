@@ -331,6 +331,14 @@ export const 음성지원과숨긴콘텐츠: Story = {
 	render: () => (
 		<div className="stack">
 			<TextToSpeech text="이 문서는 KRDS 컴포넌트 쇼케이스입니다." />
+			<TextToSpeech
+				size="small"
+				text="이 문서는 KRDS 컴포넌트 쇼케이스입니다."
+			/>
+			<TextToSpeech
+				size="xsmall"
+				text="이 문서는 KRDS 컴포넌트 쇼케이스입니다."
+			/>
 			<p>
 				다음 문구는 화면에 보이지 않지만 스크린 리더가 읽습니다.
 				<VisuallyHidden>스크린 리더 전용 안내 문구입니다.</VisuallyHidden>

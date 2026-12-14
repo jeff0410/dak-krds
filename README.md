@@ -915,7 +915,10 @@ import {
 />
 
 <TextToSpeech targetSelector="#main-content" />
+<TextToSpeech size="small" text="읽어 줄 문장" />
 ```
+
+`TextToSpeech` 의 `size` 는 `xsmall` · `small` · `medium`(기본) 입니다. 재생 중에는 정지 버튼이 함께 나옵니다.
 
 `TextToSpeech` 는 Web Speech API 를 지원하지 않는 환경에서는 렌더하지 않습니다.
 

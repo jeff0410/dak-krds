@@ -1,50 +1,84 @@
 .textToSpeech {
+	--tts-container: 48px;
+	--tts-icon: 24px;
+	--tts-gap: 8px;
+	--tts-font-size: 1.0625rem;
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	padding: 6px 12px;
-	border: 1px solid var(--krds-color-gray-20);
-	border-radius: 24px;
-	background-color: var(--krds-color-gray-0);
+	gap: 16px;
 }
 
-.label {
-	font-size: 0.875rem;
-	color: var(--krds-color-gray-70);
-	white-space: nowrap;
+.xsmall {
+	--tts-container: 24px;
+	--tts-icon: 16px;
+	--tts-gap: 4px;
+	--tts-font-size: 0.9375rem;
 }
 
-.controls {
-	display: inline-flex;
-	gap: 4px;
+.small {
+	--tts-container: 32px;
+	--tts-icon: 20px;
+	--tts-gap: 4px;
+	--tts-font-size: 0.9375rem;
 }
 
 .button {
 	display: inline-flex;
 	align-items: center;
-	justify-content: center;
-	width: 32px;
-	height: 32px;
+	gap: var(--tts-gap);
 	padding: 0;
 	border: 0;
-	border-radius: 50%;
-	background-color: var(--krds-color-primary-5);
-	color: var(--krds-color-primary-60);
+	background-color: transparent;
+	font: inherit;
+	font-size: var(--tts-font-size);
+	line-height: 1.5;
+	color: var(--krds-color-gray-95);
+	white-space: nowrap;
 	cursor: pointer;
 }
 
-.button:hover:not(:disabled),
-.button:focus-visible:not(:disabled) {
+.icon {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: var(--tts-container);
+	height: var(--tts-container);
+	border: 2px solid var(--krds-color-primary-50);
+	border-radius: 50%;
+	box-sizing: border-box;
+	background-color: var(--krds-color-gray-0);
+	color: var(--krds-color-primary-50);
+	transition: background-color 0.2s;
+}
+
+.icon svg {
+	width: var(--tts-icon);
+	height: var(--tts-icon);
+	fill: currentColor;
+}
+
+.button:hover .icon {
+	background-color: var(--krds-color-primary-5);
+}
+
+.button:active .icon,
+.button:focus-visible .icon {
 	background-color: var(--krds-color-primary-10);
 }
 
-.button:disabled {
-	background-color: var(--krds-color-gray-5);
-	color: var(--krds-color-gray-30);
-	cursor: not-allowed;
+.playing .icon {
+	background-color: var(--krds-color-primary-50);
+	color: var(--krds-color-gray-0);
 }
 
-.icon {
-	font-size: 0.75rem;
-	line-height: 1;
+.playing:hover .icon {
+	border-color: var(--krds-color-primary-60);
+	background-color: var(--krds-color-primary-60);
+}
+
+.playing:active .icon,
+.playing:focus-visible .icon {
+	border-color: var(--krds-color-primary-70);
+	background-color: var(--krds-color-primary-70);
 }
