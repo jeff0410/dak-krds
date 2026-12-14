@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { llmsFullText, llmsText } from "./agent-text.mjs";
+import { gotchas, llmsFullText, llmsText } from "./agent-text.mjs";
 
 // 에이전트가 컴포넌트를 찾고 바로 쓸 수 있게, 이름 · props · 예제를 한 파일로 모은다.
 // README 를 파싱해 예제를 얻는다. verify-docs 가 README 예제와 실제 타입이
@@ -85,6 +85,7 @@ const propsOf = (source, typeName, aliases = new Map()) => {
 // KRDS_COVERAGE.md 는 "## 카테고리" 아래에 표로 컴포넌트를 적는다.
 // 표의 열 위치는 절마다 다를 수 있으므로, 현재 절 제목을 카테고리로 쓴다.
 const categories = new Map();
+const koreanNames = new Map();
 {
 	let current = null;
 	for (const line of coverage.split("\n")) {
@@ -94,8 +95,10 @@ const categories = new Map();
 			continue;
 		}
 		if (!current || !line.startsWith("|")) continue;
+		const koreanName = line.split("|")[2]?.trim();
 		for (const found of line.matchAll(/`(\w+)`/g)) {
 			if (!categories.has(found[1])) categories.set(found[1], current);
+			if (koreanName && !koreanNames.has(found[1])) koreanNames.set(found[1], koreanName);
 		}
 	}
 }
@@ -127,6 +130,7 @@ for (const file of typeFiles.sort()) {
 	components.push({
 		name,
 		category: categoryOf(name),
+		...(koreanNames.has(name) ? { koreanName: koreanNames.get(name) } : {}),
 		import: `import { ${name} } from 'dak-krds';`,
 		props,
 		...(examples.has(name) ? { example: examples.get(name) } : {}),
@@ -164,11 +168,19 @@ const manifest = {
 			"컴포넌트를 import 하면 CSS 가 함께 들어옵니다. 전체를 한 번에 넣으려면 import 'dak-krds/styles.css';",
 		peerDependencies: pkg.peerDependencies,
 	},
+	notes: gotchas(),
 	componentCount: components.length,
 	components,
 };
 
 writeFileSync("dist/manifest.json", `${JSON.stringify(manifest, null, "\t")}\n`);
+writeFileSync("mcp/manifest.json", `${JSON.stringify(manifest)}\n`);
+const mcpPackage = readFileSync("mcp/package.json", "utf-8");
+const syncedMcpPackage = mcpPackage.replace(
+	/"version": "[^"]+"/,
+	`"version": "${pkg.version}"`,
+);
+if (syncedMcpPackage !== mcpPackage) writeFileSync("mcp/package.json", syncedMcpPackage);
 writeFileSync("dist/llms.txt", llmsText(manifest));
 writeFileSync("dist/llms-full.txt", llmsFullText(manifest));
 console.log(

@@ -1,0 +1,47 @@
+{
+  "name": "dak-krds-mcp",
+  "version": "1.0.21",
+  "description": "dak-krds MCP 서버 — KRDS(대한민국 정부 디자인시스템) React 컴포넌트의 props 와 예제를 AI 코딩 도구에 제공합니다. MCP server for dak-krds, the KRDS (Korea Design System) React component library.",
+  "type": "module",
+  "bin": {
+    "dak-krds-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "manifest.json"
+  ],
+  "scripts": {
+    "prepack": "node -e \"require('node:fs').accessSync('manifest.json')\""
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "krds",
+    "korea-design-system",
+    "대한민국-정부-디자인시스템",
+    "전자정부",
+    "공공-웹사이트",
+    "웹접근성",
+    "react",
+    "dak-krds"
+  ],
+  "author": "TeamJeff",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeff0410/dak-krds.git",
+    "directory": "mcp"
+  },
+  "homepage": "https://jeff0410.github.io/dak-krds/",
+  "bugs": {
+    "url": "https://github.com/jeff0410/dak-krds/issues"
+  }
+}

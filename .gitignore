@@ -9,6 +9,7 @@ coverage
 dak-krds-*.tgz
 storybook-static
 public/manifest.json
+mcp/manifest.json
 public/llms.txt
 public/llms-full.txt
 public/sitemap.xml
