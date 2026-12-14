@@ -1,6 +1,6 @@
 {
   "name": "dak-krds",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "description": "KRDS(Korea Design System, 대한민국 정부 디자인시스템) 기반 React UI 컴포넌트 라이브러리. 공공 웹사이트·전자정부 서비스를 위한 55개 표준 컴포넌트, WCAG 2.1 AA 웹접근성 준수, TypeScript.",
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",
@@ -19,10 +19,16 @@
       "require": "./dist/index.cjs"
     },
     "./styles.css": "./dist/styles.css",
-    "./manifest.json": "./dist/manifest.json"
+    "./manifest.json": "./dist/manifest.json",
+    "./llms.txt": "./dist/llms.txt",
+    "./llms-full.txt": "./dist/llms-full.txt"
+  },
+  "bin": {
+    "dak-krds": "bin/dak-krds.mjs"
   },
   "files": [
-    "dist"
+    "dist",
+    "bin"
   ],
   "scripts": {
     "build": "vite build && node scripts/build-manifest.mjs",
