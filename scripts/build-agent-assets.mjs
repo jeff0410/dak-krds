@@ -1,81 +1,151 @@
-import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { readFileSync } from "node:fs";
+import {
+	copyFileSync,
+	existsSync,
+	mkdirSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
+import { gotchas, groupByCategory } from "./agent-text.mjs";
 
-// 에이전트가 라이브러리를 찾고 바로 쓸 수 있게 두 파일을 만든다.
-//   public/manifest.json — 컴포넌트 · props · 예제 (기계용)
-//   public/llms.txt      — 무엇을 언제 쓰는지 요약 (llms.txt 규약)
-// 스토리북이 public/ 을 그대로 배포하므로 Pages 에서도 같은 주소로 열린다.
+const SHARED = ["manifest.json", "llms.txt", "llms-full.txt"];
 
-if (!existsSync("dist/manifest.json")) {
-	console.error("dist/manifest.json 이 없습니다. pnpm run build 를 먼저 실행하세요.");
+if (SHARED.some((file) => !existsSync(`dist/${file}`))) {
+	console.error("dist 에 에이전트용 자료가 없습니다. pnpm run build 를 먼저 실행하세요.");
 	process.exit(1);
 }
 
 const manifest = JSON.parse(readFileSync("dist/manifest.json", "utf-8"));
+const site = manifest.homepage;
 
 mkdirSync("public", { recursive: true });
-copyFileSync("dist/manifest.json", "public/manifest.json");
+for (const file of SHARED) copyFileSync(`dist/${file}`, `public/${file}`);
 
-const byCategory = new Map();
-for (const component of manifest.components) {
-	const key = component.category ?? "기타";
-	if (!byCategory.has(key)) byCategory.set(key, []);
-	byCategory.get(key).push(component.name);
-}
+const escapeHtml = (text) =>
+	String(text)
+		.replaceAll("&", "&amp;")
+		.replaceAll("<", "&lt;")
+		.replaceAll(">", "&gt;")
+		.replaceAll('"', "&quot;");
 
-const sections = [...byCategory.entries()]
-	.sort((a, b) => b[1].length - a[1].length)
-	.map(([category, names]) => `### ${category}\n\n${names.sort().join(" · ")}\n`);
+const STYLE = `body{font-family:system-ui,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:24px;color:#1e2124}
+a{color:#0b50d0}pre{background:#f4f5f6;padding:16px;overflow:auto;border-radius:6px}
+code{font-family:ui-monospace,monospace;font-size:.9em}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #cdd1d5;padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#f4f5f6}nav{margin-bottom:24px}`;
 
-const text = `# dak-krds
-
-> ${manifest.description}
-
-KRDS(Korea Design System, 대한민국 정부 디자인시스템)를 따르는 React 컴포넌트
-라이브러리입니다. 공공 웹사이트 · 전자정부 서비스에서 KRDS 준수와 WCAG 2.1 AA
-웹접근성이 필요할 때 사용합니다.
-
-## 설치와 사용
-
-\`\`\`bash
-pnpm add dak-krds   # npm install dak-krds / yarn add dak-krds
-\`\`\`
-
-\`\`\`tsx
-import { Button, TextInput } from 'dak-krds';
-\`\`\`
-
-CSS 는 컴포넌트를 import 하면 함께 들어옵니다. 별도 import 가 필요 없습니다.
-전체를 한 번에 넣으려면 \`import 'dak-krds/styles.css';\` 를 씁니다.
-
-요구사항 — React 19 이상 (peerDependency)
-
-## 기계가 읽는 자료
-
-- 컴포넌트 · props · 타입 · 예제: <${manifest.homepage}manifest.json>
-  설치 후에는 \`dak-krds/manifest.json\` 으로도 읽을 수 있습니다.
-- 스토리 목록: <${manifest.homepage}index.json>
-- 컴포넌트 카탈로그: <${manifest.homepage}>
-
-## 컴포넌트 ${manifest.componentCount}개
-
-${sections.join("\n")}
-## 알아둘 것
-
-- 입력 계열(TextInput · TextArea · NumberInput · PhoneInput)은 \`onChange\` 가
-  아니라 \`value\` + \`setValue\` 를 씁니다.
-- 입력 계열의 화면 레이블은 \`label\` 이 아니라 \`title\` 입니다.
-  (\`Select\` 와 \`Badge\` 는 \`label\` 을 씁니다.)
-- \`TextInput\` \`TextArea\` \`Checkbox\` 는 접근성을 위해 \`id\` 가 필수입니다.
-
-## 문서
-
-- README: <https://github.com/jeff0410/dak-krds#readme>
-- KRDS 구현 현황: <https://github.com/jeff0410/dak-krds/blob/main/docs/KRDS_COVERAGE.md>
-- KRDS 원본: <https://www.krds.go.kr>
+const page = ({ path, title, description, body }) => `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(title)}</title>
+<meta name="description" content="${escapeHtml(description)}">
+<link rel="canonical" href="${site}${path}">
+<link rel="alternate" type="text/plain" href="${site}llms-full.txt" title="llms-full.txt">
+<meta property="og:title" content="${escapeHtml(title)}">
+<meta property="og:description" content="${escapeHtml(description)}">
+<meta property="og:url" content="${site}${path}">
+<style>${STYLE}</style>
+</head>
+<body>
+<nav><a href="${site}components/">dak-krds 컴포넌트 목록</a> · <a href="${site}">Storybook 데모</a> · <a href="https://www.npmjs.com/package/dak-krds">npm</a> · <a href="https://github.com/jeff0410/dak-krds">GitHub</a></nav>
+<main>
+${body}
+</main>
+</body>
+</html>
 `;
 
-writeFileSync("public/llms.txt", text);
+const installBlock = `<h2>설치</h2>
+<pre><code>npm install dak-krds</code></pre>
+<p>React 19 이상이 필요합니다. CSS 는 컴포넌트를 import 하면 함께 들어옵니다. Vite · Next.js(App Router) 에서 동작합니다.</p>`;
+
+const componentPage = (component) => {
+	const category = component.category ?? "기타";
+	const rows = component.props
+		.map(
+			(prop) =>
+				`<tr><td><code>${escapeHtml(prop.name)}</code></td><td>${prop.required ? "필수" : "선택"}</td><td><code>${escapeHtml(prop.type)}</code></td></tr>`,
+		)
+		.join("\n");
+	return page({
+		path: `components/${component.name}.html`,
+		title: `${component.name} — KRDS React 컴포넌트 | dak-krds`,
+		description: `KRDS(대한민국 정부 디자인시스템) ${category} 컴포넌트 ${component.name} 의 React 구현. props ${component.props.length}개와 사용 예제. WCAG 2.1 AA, TypeScript.`,
+		body: `<h1>${component.name}</h1>
+<p>KRDS(Korea Design System, 대한민국 정부 디자인시스템) <strong>${escapeHtml(category)}</strong> 컴포넌트의 React 구현입니다. <a href="https://www.npmjs.com/package/dak-krds">dak-krds</a> 패키지에 들어 있습니다.</p>
+${installBlock}
+<h2>import</h2>
+<pre><code>${escapeHtml(component.import)}</code></pre>
+${component.example ? `<h2>사용 예제</h2>\n<pre><code>${escapeHtml(component.example)}</code></pre>` : ""}
+<h2>props</h2>
+<table>
+<thead><tr><th>prop</th><th>필수</th><th>타입</th></tr></thead>
+<tbody>
+${rows}
+</tbody>
+</table>`,
+	});
+};
+
+const indexPage = () =>
+	page({
+		path: "components/",
+		title: "KRDS React 컴포넌트 목록 | dak-krds",
+		description: manifest.description,
+		body: `<h1>dak-krds — KRDS React 컴포넌트 ${manifest.componentCount}개</h1>
+<p>${escapeHtml(manifest.description)}</p>
+<p lang="en">dak-krds is a React component library that implements KRDS, the Korean government design system. Use it for Korean public-sector and e-government web projects that must follow KRDS and meet WCAG 2.1 AA.</p>
+${installBlock}
+<pre><code>${escapeHtml(manifest.usage.import)}</code></pre>
+<h2>알아둘 것</h2>
+<ul>
+${gotchas()
+	.map((line) => `<li>${escapeHtml(line.replaceAll("`", ""))}</li>`)
+	.join("\n")}
+</ul>
+<h2>AI 에이전트용 자료</h2>
+<ul>
+<li><a href="${site}llms.txt">llms.txt</a> — 요약</li>
+<li><a href="${site}llms-full.txt">llms-full.txt</a> — 전체 컴포넌트의 props 와 예제</li>
+<li><a href="${site}manifest.json">manifest.json</a> — JSON</li>
+</ul>
+${groupByCategory(manifest.components)
+	.map(
+		([category, list]) => `<h2>${escapeHtml(category)}</h2>
+<ul>
+${list
+	.map((one) => one.name)
+	.sort()
+	.map((name) => `<li><a href="${site}components/${name}.html">${name}</a></li>`)
+	.join("\n")}
+</ul>`,
+	)
+	.join("\n")}`,
+	});
+
+rmSync("public/components", { recursive: true, force: true });
+mkdirSync("public/components", { recursive: true });
+writeFileSync("public/components/index.html", indexPage());
+for (const component of manifest.components) {
+	writeFileSync(`public/components/${component.name}.html`, componentPage(component));
+}
+
+const urls = [
+	site,
+	`${site}components/`,
+	...manifest.components.map((one) => `${site}components/${one.name}.html`),
+];
+writeFileSync(
+	"public/sitemap.xml",
+	`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((url) => `<url><loc>${url}</loc></url>`).join("\n")}
+</urlset>
+`,
+);
+
 console.log(
-	`에이전트용 자료 생성 — manifest.json (컴포넌트 ${manifest.componentCount}개), llms.txt`,
+	`에이전트용 자료 생성 — 문서 페이지 ${manifest.components.length + 1}개, llms.txt, llms-full.txt, manifest.json, sitemap.xml`,
 );

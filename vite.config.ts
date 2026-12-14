@@ -73,6 +73,7 @@ const emitFontAndBundledCss = (): Plugin => ({
 });
 
 export default defineConfig({
+	publicDir: false,
 	plugins: [
 		...svgrPlugins(),
 		react(),

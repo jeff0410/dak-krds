@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { llmsFullText, llmsText } from "./agent-text.mjs";
 
 // 에이전트가 컴포넌트를 찾고 바로 쓸 수 있게, 이름 · props · 예제를 한 파일로 모은다.
 // README 를 파싱해 예제를 얻는다. verify-docs 가 README 예제와 실제 타입이
@@ -132,6 +133,19 @@ for (const file of typeFiles.sort()) {
 	});
 }
 
+const usageBlocks = [
+	...readme
+		.slice(readme.indexOf("## 컴포넌트 사용법"), readme.indexOf("## 번들 크기"))
+		.matchAll(/```tsx\n([\s\S]*?)```/g),
+].map((found) => found[1].trim());
+
+for (const component of components) {
+	if (component.example) continue;
+	const used = new RegExp(`<${component.name}[\\s>./]`);
+	const block = usageBlocks.find((code) => used.test(code));
+	if (block) component.example = block;
+}
+
 const manifest = {
 	$schema: "https://jeff0410.github.io/dak-krds/manifest.schema.json",
 	name: pkg.name,
@@ -155,6 +169,8 @@ const manifest = {
 };
 
 writeFileSync("dist/manifest.json", `${JSON.stringify(manifest, null, "\t")}\n`);
+writeFileSync("dist/llms.txt", llmsText(manifest));
+writeFileSync("dist/llms-full.txt", llmsFullText(manifest));
 console.log(
 	`매니페스트 생성 — 컴포넌트 ${components.length}개, 예제 ${components.filter((one) => one.example).length}개`,
 );
