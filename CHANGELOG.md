@@ -3,6 +3,19 @@
 이 문서는 사용자에게 영향이 있는 변경만 적습니다.
 버전 규칙은 [유의적 버전](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.0.21
+
+### 더함
+
+MCP 서버 `dak-krds-mcp` 를 별도 패키지로 냅니다. AI 코딩 도구가 컴포넌트를 찾아보고
+props 와 예제를 확인할 수 있습니다.
+
+```bash
+claude mcp add dak-krds -- npx -y dak-krds-mcp
+```
+
+`manifest.json` 에 컴포넌트의 한글 이름(`koreanName`)과 주의사항(`notes`)이 들어갑니다.
+
 ## 1.0.19
 
 ### 더함

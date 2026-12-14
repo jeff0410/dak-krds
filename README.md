@@ -185,6 +185,32 @@ npx dak-krds init
 | `.github/copilot-instructions.md` | GitHub Copilot |
 | `.cursor/rules/dak-krds.mdc` | Cursor |
 
+### MCP 서버
+
+AI 도구가 컴포넌트를 직접 찾아보게 하려면 MCP 서버 [`dak-krds-mcp`](https://www.npmjs.com/package/dak-krds-mcp) 를 연결합니다. 한글 이름으로도 찾습니다.
+
+```bash
+claude mcp add dak-krds -- npx -y dak-krds-mcp
+```
+
+Cursor 등 다른 도구는 MCP 설정 파일에 추가합니다.
+
+```json
+{
+  "mcpServers": {
+    "dak-krds": { "command": "npx", "args": ["-y", "dak-krds-mcp"] }
+  }
+}
+```
+
+| 도구 | 하는 일 |
+| --- | --- |
+| `get_setup` | 설치 명령 · import 방법 · 주의사항 |
+| `list_components` | 컴포넌트 목록과 검색 |
+| `get_component` | 컴포넌트 하나의 props 와 예제 |
+
+### 패키지에 든 자료
+
 AI 가 props 를 추측하지 않도록, 패키지 안에 기계가 읽는 자료가 함께 들어 있습니다.
 
 | 자료 | 설치 후 경로 | 웹 |

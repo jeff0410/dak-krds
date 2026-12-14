@@ -1,6 +1,6 @@
 {
   "name": "dak-krds",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "description": "KRDS(Korea Design System, 대한민국 정부 디자인시스템) 기반 React UI 컴포넌트 라이브러리. 공공 웹사이트·전자정부 서비스를 위한 55개 표준 컴포넌트, WCAG 2.1 AA 웹접근성 준수, TypeScript.",
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",
@@ -36,9 +36,10 @@
     "dev:test": "cd example && pnpm dev",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "verify": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run verify:dist && pnpm run verify:docs",
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run verify:dist && pnpm run verify:docs && pnpm run test:mcp",
     "prepublishOnly": "pnpm run build",
     "test": "vitest run",
+    "test:mcp": "node --test mcp/server.test.mjs",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "verify:dist": "node scripts/verify-dist.mjs",
@@ -126,6 +127,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@playwright/test": "1.62.1",
     "@storybook/addon-a11y": "10.5.7",
     "@storybook/addon-docs": "10.5.7",
@@ -155,7 +157,8 @@
     "vite": "^7.3.1",
     "vite-plugin-dts": "^4.5.4",
     "vite-plugin-lib-inject-css": "^2.2.2",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "zod": "^4.6.7"
   },
   "repository": {
     "type": "git",

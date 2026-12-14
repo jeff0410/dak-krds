@@ -221,6 +221,7 @@
 - 워크플로 파일명 `release.yml` 은 npm Trusted Publisher 설정에 등록된 값입니다. **파일명을 바꾸면 npm 쪽 설정도 같이 바꿔야** 배포가 계속 동작합니다.
 - publish 스텝만 `npm publish` 를 씁니다. pnpm 은 OIDC 배포가 아직 불안정하므로 install / typecheck / lint 에만 사용합니다.
 - 배포 시 provenance(공급망 서명)는 npm 이 자동으로 생성합니다. `--provenance` 플래그를 붙이지 않습니다.
+- MCP 서버 `dak-krds-mcp` (`mcp/`) 는 같은 릴리스에서 같은 버전으로 함께 배포됩니다. 버전은 빌드가 맞추므로 `mcp/package.json` 을 직접 고치지 않습니다. 자세한 내용은 [PUBLISHING.md](../PUBLISHING.md) 에 있습니다.
 
 ---
 

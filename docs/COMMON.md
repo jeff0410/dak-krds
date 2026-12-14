@@ -20,7 +20,7 @@
 | 항목 | 경로 | 문서 |
 | --- | --- | --- |
 | 스토리 공용 자산 (data URI 이미지 · 영상 포스터) | `src/stories/assets.ts` | [VISUAL_REGRESSION.md](VISUAL_REGRESSION.md) |
-| 에이전트용 문서 공용 문구 (`llms.txt` · `llms-full.txt` · 정적 문서가 함께 쓰는 소개 · 주의사항 · 분류) | `scripts/agent-text.mjs` | [README — AI 로 개발할 때](../README.md#ai-로-개발할-때) |
+| 에이전트용 문서 공용 문구 (`llms.txt` · `llms-full.txt` · 정적 문서 · MCP 서버가 함께 쓰는 소개 · 주의사항 · 분류) | `scripts/agent-text.mjs` | [README — AI 로 개발할 때](../README.md#ai-로-개발할-때) |
 | 스토리 공용 레이아웃 클래스 (`.stack` `.row` `.panel` `.wide`) | `src/stories/stories.css` | [VISUAL_REGRESSION.md](VISUAL_REGRESSION.md) |
 
 ## 공통 스타일 / 토큰
