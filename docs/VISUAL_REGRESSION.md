@@ -27,8 +27,10 @@ Pages 로 올린다. `package.json` 의 `homepage` 가 같은 주소를 가리�
 ## 구성
 
 - 스토리: `src/stories/*.stories.tsx` — KRDS 6개 묶음
-- 기준선: `tests/visual/__snapshots__/` — 스토리 × 데스크톱/모바일 (현재 43 × 2 = 86장)
+- 기준선: `tests/visual/__snapshots__/` — 스토리 × 데스크톱/모바일 (현재 70 × 2 = 140장)
 - 설정: `.storybook/`, `playwright.config.ts`
+- README 대표 이미지: `docs/images/showcase.png` — `Showcase.stories.tsx` 를 1200px 폭 · 배율 2 로 찍은 것. 컴포넌트 모양이 바뀌면 다시 찍는다.
+- 글꼴: `.storybook/main.ts` 의 `staticDirs` 가 Pretendard GOV 를 `/assets/fonts` 로 낸다. `font.spec.ts` 가 실제로 불러오는지 검사한다.
 - 테스트: `tests/visual/stories.spec.ts` — `storybook-static/index.json` 을 읽어
   스토리 목록을 자동으로 훑는다. 스토리를 추가하면 테스트도 자동으로 늘어난다.
 
