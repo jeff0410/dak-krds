@@ -23,7 +23,7 @@ import {
 	TutorialPanel,
 	VisuallyHidden,
 } from "../components";
-import { SAMPLE_POSTER, SAMPLE_VIDEO } from "./assets";
+import { LONG_URL, LONG_WORD, SAMPLE_POSTER, SAMPLE_VIDEO } from "./assets";
 
 const meta = {
 	title: "피드백 · 도움 · 모바일/개요",
@@ -54,6 +54,30 @@ export const 알림: Story = {
 			{ALERT_VARIANTS.map((variant) => (
 				<Alert key={`${variant}-plain`} variant={variant} description="제목 없는 형태" />
 			))}
+		</div>
+	),
+};
+
+export const 알림긴문자열: Story = {
+	render: () => (
+		<div className="stack">
+			{["100%", "200px"].map((width) =>
+				[true, false].map((isFullWidth) => (
+					<div key={`${width}-${isFullWidth}`} data-alert-parent style={{ width }}>
+						<Alert
+							variant="information"
+							isFullWidth={isFullWidth}
+							title={LONG_WORD}
+							description={LONG_URL}
+						/>
+						<Alert
+							variant="danger"
+							isFullWidth={isFullWidth}
+							description={LONG_WORD}
+						/>
+					</div>
+				)),
+			)}
 		</div>
 	),
 };

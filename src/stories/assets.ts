@@ -8,3 +8,7 @@ export const SAMPLE_IMAGE = svg("KRDS", 640, 360);
 export const SAMPLE_POSTER = svg("VIDEO", 640, 360);
 
 export const SAMPLE_VIDEO = "data:video/mp4;base64,";
+
+export const LONG_URL =
+	"https://www.example.go.kr/service/apply/result?applicationNumber=20261222000000000001&redirect=/mypage/history";
+export const LONG_WORD = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".repeat(3);

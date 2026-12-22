@@ -6,6 +6,7 @@
 	gap: 8px;
 	align-items: flex-start;
 	width: 720px;
+	max-width: 100%;
 }
 
 @media screen and (max-width: 768px) {
@@ -106,6 +107,7 @@
 	flex-direction: column;
 	gap: 8px;
 	width: 100%;
+	overflow-wrap: anywhere;
 }
 
 .icon {
