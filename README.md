@@ -14,6 +14,8 @@
 
 **[컴포넌트 데모 보기 →](https://jeff0410.github.io/dak-krds/)**
 
+<img src="https://raw.githubusercontent.com/jeff0410/dak-krds/main/docs/images/showcase.png" alt="dak-krds 의 단계 표시, 입력, 선택, 배지, 알림, 버튼 컴포넌트로 만든 신청서 화면" width="900" />
+
 </div>
 
 ---
@@ -44,7 +46,9 @@
 - [전체 컴포넌트 목록](#전체-컴포넌트-목록)
 - [TypeScript](#typescript)
 - [웹접근성](#웹접근성)
+- [디자인 토큰](#디자인-토큰)
 - [공식 krds-react 와의 차이](#공식-krds-react-와의-차이)
+- [KRDS 준수](#krds-준수)
 - [변경 이력](./CHANGELOG.md)
 - [팀](#팀)
 
@@ -86,13 +90,8 @@ App Router 의 서버 컴포넌트(`page.tsx` · `layout.tsx`)에서 바로 impo
 모든 컴포넌트가 클라이언트 컴포넌트로 배포되므로 `"use client"` 를 직접 붙일 필요가 없습니다.
 
 ---
-이 경우 사용하지 않는 컴포넌트의 CSS 까지 모두 포함됩니다.
-
----
 
 ## 빠른 시작
-
-### 1. 컴포넌트 사용
 
 ```tsx
 import { useState } from 'react';
@@ -1030,7 +1029,7 @@ import { ChipGroup } from 'dak-krds';
 | `ScheduleCalendar` | 426.3 kB (gzip 130.9) | +233 kB |
 | `Table` | 1,119.4 kB (gzip 326.0) | +926 kB |
 
-대부분의 컴포넌트는 몇 kB 수준입니다. 다만 아래 넷은 무거운 외부 라이브러리를 함께 가져옵니다.
+대부분의 컴포넌트는 몇 kB 수준입니다. 다만 아래 다섯은 무거운 외부 라이브러리를 함께 가져옵니다.
 
 | 컴포넌트 | 함께 들어오는 것 |
 | --- | --- |
@@ -1082,7 +1081,7 @@ import { ChipGroup } from 'dak-krds';
 <details>
 <summary><b>도움 · 설정 · 접근성</b></summary>
 
-`ContextualHelp` `CoachMark` `HelpPanel` `TutorialPanel` `TextToSpeech` `LanguageSwitcher` `Resize` `VisuallyHidden` `AccessibleMedia`
+`Tooltip` `HoverTooltip` `ClickTooltip` `ContextualHelp` `CoachMark` `HelpPanel` `TutorialPanel` `TextToSpeech` `LanguageSwitcher` `Resize` `VisuallyHidden` `AccessibleMedia`
 
 </details>
 
@@ -1111,13 +1110,6 @@ import { ChipGroup } from 'dak-krds';
 <summary><b>타이포그래피 · 표시</b></summary>
 
 `Display` `Heading` `Title` `Body` `Detail` `Label` `Badge` `Tag` `StatusLabel` `Icon`
-
-</details>
-
-<details>
-<summary><b>도움</b></summary>
-
-`Tooltip` `HoverTooltip` `ClickTooltip`
 
 </details>
 

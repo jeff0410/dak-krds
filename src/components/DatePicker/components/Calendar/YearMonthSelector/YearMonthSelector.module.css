@@ -28,7 +28,6 @@
 	font-size: 19px;
 	font-weight: 700;
 	line-height: 30px;
-	font-family: "pretendard GOV";
 }
 
 .selectorButton:hover {
@@ -82,7 +81,6 @@
 	color: var(--krds-color-gray-90);
 	cursor: pointer;
 	transition: background-color 0.2s ease;
-	font-family: "pretendard GOV";
 }
 
 .option:hover {

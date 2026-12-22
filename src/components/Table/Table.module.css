@@ -1,6 +1,4 @@
 .tableContainer {
-	font-family: "pretendard GOV";
-
 	div:has(span[data-mui-internal-clone-element="true"]) {
 		overflow: visible;
 	}
