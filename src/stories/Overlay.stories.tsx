@@ -13,6 +13,7 @@ import {
 	modalService,
 	toastbarService,
 } from "../components";
+import { LONG_URL, LONG_WORD } from "./assets";
 
 const meta = {
 	title: "모달 · 알림 · 페이지/개요",
@@ -87,6 +88,21 @@ export const 토스트: Story = {
 					title={type}
 					text={`${type} 메시지입니다.`}
 				/>
+			))}
+		</div>
+	),
+};
+
+export const 토스트_긴문자열: Story = {
+	name: "ToastBar — 긴 문자열",
+	parameters: { layout: "fullscreen" },
+	render: () => (
+		<div className="stack" style={{ padding: 24 }}>
+			{["100%", "200px"].map((width) => (
+				<div key={width} data-toast-parent style={{ width }}>
+					<ToastBar id={`toast-url-${width}`} type="info" title={LONG_WORD} text={LONG_URL} />
+					<ToastBar id={`toast-word-${width}`} type="danger" text={LONG_WORD} />
+				</div>
 			))}
 		</div>
 	),
