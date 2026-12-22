@@ -55,7 +55,6 @@
 	line-height: 30px;
 	font-weight: 700;
 	color: var(--krds-color-gray-90);
-	font-family: "Pretendard GOV", sans-serif;
 }
 
 .calendarBody {
@@ -112,7 +111,6 @@
 	font-size: 19px;
 	line-height: 26px;
 	font-weight: 400;
-	font-family: "Pretendard GOV", sans-serif;
 }
 
 .day:disabled:hover {

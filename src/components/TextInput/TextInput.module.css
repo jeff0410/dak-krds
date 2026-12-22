@@ -258,7 +258,6 @@
 	padding-top: 0.25rem;
 	transition: opacity 0.2s ease;
 	pointer-events: none;
-	font-family: "pretendard, system-ui, sans-serif";
 	min-height: 24px;
 }
 
@@ -278,7 +277,6 @@
 	color: var(--krds-color-gray-70);
 	font-size: 0.8125rem;
 	line-height: 17px;
-	font-family: "pretendard, system-ui, sans-serif";
 	flex-shrink: 0;
 }
 

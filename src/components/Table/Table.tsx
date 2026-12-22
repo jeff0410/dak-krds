@@ -310,7 +310,7 @@ export function Table<T extends MRT_RowData>({
 				borderBottom: "1px solid var(--krds-color-secondary-20)",
 				borderTop: "1px solid var(--krds-color-secondary-20)",
 				boxShadow: "none",
-				fontFamily: "Pretendard GOV",
+				fontFamily: "inherit",
 				boxSizing: "border-box",
 				padding: "8px 0 !important",
 
@@ -344,7 +344,7 @@ export function Table<T extends MRT_RowData>({
 					boxSizing: "border-box",
 					borderBottom: "1px solid var(--krds-color-gray-20)",
 					padding: "10px 16px !important",
-					fontFamily: "Pretendard GOV",
+					fontFamily: "inherit",
 					backgroundColor: `${activeKey && row.original[activeKey] ? "var(--krds-color-information-5)" : "transparent"} !important`,
 					"::after": {
 						backgroundColor: `${activeKey && row.original[activeKey] ? "var(--krds-color-information-5)" : "var(--krds-color-gray-5)"} !important`,

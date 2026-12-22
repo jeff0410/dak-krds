@@ -39,7 +39,6 @@
 	outline: none;
 	box-sizing: border-box;
 	overflow-y: auto;
-	font-family: "pretendard, system-ui, sans-serif";
 }
 
 .textarea:focus {
@@ -87,5 +86,4 @@
 	color: var(--krds-color-gray-70);
 	font-size: 0.8125rem;
 	line-height: 17px;
-	font-family: "pretendard, system-ui, sans-serif";
 }

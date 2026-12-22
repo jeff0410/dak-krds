@@ -87,7 +87,6 @@
 	font-size: 17px;
 	line-height: 26px;
 	font-weight: 400;
-	font-family: "pretendard GOV";
 }
 .day:hover {
 	background: var(--krds-color-secondary-10);
