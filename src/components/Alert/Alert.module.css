@@ -1,4 +1,5 @@
 .alertContainer {
+	box-sizing: border-box;
 	border-radius: 12px;
 	display: flex;
 	padding: 1rem;
