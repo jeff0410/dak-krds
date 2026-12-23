@@ -1,6 +1,6 @@
 {
   "name": "dak-krds-mcp",
-  "version": "1.0.26",
+  "version": "1.0.27",
   "description": "dak-krds MCP 서버 — KRDS(대한민국 정부 디자인시스템) React 컴포넌트의 props 와 예제를 AI 코딩 도구에 제공합니다. MCP server for dak-krds, the KRDS (Korea Design System) React component library.",
   "type": "module",
   "bin": {
