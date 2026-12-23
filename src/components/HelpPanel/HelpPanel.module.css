@@ -11,6 +11,7 @@
 	border-left: 1px solid var(--krds-color-gray-20);
 	box-shadow: -4px 0 16px var(--krds-color-alpha-black10);
 	box-sizing: border-box;
+	overflow-wrap: break-word;
 }
 
 .helpPanel:focus {
@@ -32,6 +33,7 @@
 	font-weight: 700;
 	color: var(--krds-color-gray-90);
 	word-break: keep-all;
+	min-width: 0;
 }
 
 .close {

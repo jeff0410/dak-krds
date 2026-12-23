@@ -53,6 +53,7 @@
 	border-radius: 8px;
 	box-shadow: 0 4px 16px var(--krds-color-alpha-black10);
 	box-sizing: border-box;
+	overflow-wrap: break-word;
 }
 
 .panel.open {

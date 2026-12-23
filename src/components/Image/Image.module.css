@@ -35,4 +35,5 @@
 	line-height: 1.5;
 	color: var(--krds-color-gray-60);
 	word-break: keep-all;
+	overflow-wrap: break-word;
 }

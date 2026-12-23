@@ -1,5 +1,6 @@
 .disclosure {
 	width: 100%;
+	overflow-wrap: break-word;
 }
 
 .trigger {
@@ -14,6 +15,7 @@
 	color: var(--krds-color-gray-80);
 	text-align: left;
 	cursor: pointer;
+	max-width: 100%;
 }
 
 .trigger:hover,
@@ -38,6 +40,7 @@
 
 .title {
 	word-break: keep-all;
+	min-width: 0;
 }
 
 .panel {

@@ -13,6 +13,7 @@
 	border-radius: 12px;
 	box-shadow: 0 8px 24px var(--krds-color-alpha-black25);
 	box-sizing: border-box;
+	overflow-wrap: break-word;
 }
 
 .tutorialPanel:focus {
@@ -33,6 +34,7 @@
 	font-weight: 700;
 	color: var(--krds-color-gray-90);
 	word-break: keep-all;
+	min-width: 0;
 }
 
 .close {

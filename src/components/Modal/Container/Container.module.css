@@ -30,6 +30,7 @@
 	box-shadow: var(--shadow-bold);
 	background-color: var(--krds-color-gray-0);
 	box-sizing: border-box;
+	overflow-wrap: anywhere;
 }
 
 .modalCloseContainer {

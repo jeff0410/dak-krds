@@ -1,5 +1,6 @@
 .detail {
 	margin: 0;
+	overflow-wrap: break-word;
 }
 
 .size_l {

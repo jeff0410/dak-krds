@@ -14,6 +14,7 @@
 	background-color: var(--krds-color-gray-90);
 	border-radius: 8px;
 	box-sizing: border-box;
+	overflow-wrap: break-word;
 }
 
 .icon {

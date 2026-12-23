@@ -1,5 +1,6 @@
 .title {
 	margin: 0;
+	overflow-wrap: break-word;
 }
 
 .size_xxl {

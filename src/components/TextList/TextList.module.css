@@ -1,6 +1,7 @@
 .textList {
 	width: 100%;
 	color: var(--krds-color-gray-80);
+	overflow-wrap: break-word;
 }
 
 .m {
