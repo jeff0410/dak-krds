@@ -2,6 +2,7 @@
 	width: 100%;
 	background-color: var(--krds-color-gray-0);
 	box-sizing: border-box;
+	overflow-wrap: break-word;
 }
 
 .title {
@@ -22,6 +23,7 @@
 	color: var(--krds-color-gray-70);
 	text-align: center;
 	margin: 0;
+	max-width: 100%;
 }
 
 .dropZone {

@@ -3,6 +3,20 @@
 이 문서는 사용자에게 영향이 있는 변경만 적습니다.
 버전 규칙은 [유의적 버전](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.0.26
+
+### 고침
+
+긴 URL 이나 공백 없는 문자열이 상자 밖으로 넘치던 문제를 고쳤습니다. 이제 줄바꿈됩니다.
+
+- 대상: `CriticalAlerts` `Snackbar` `TextList` `StructuredList` `Disclosure` `ContextualHelp` `HelpPanel` `TutorialPanel` `CoachMark` `BottomSheet` `AccessibleMedia` `Image` `FileUpload` `FileItem` `Footer` `Identifier` `InPageNavigation` `MTable` `DialogModal` `Heading` `Title` `Body` `Display` `Detail`
+
+`Tooltip` 이 화면 가장자리에서 잘리던 문제를 고쳤습니다.
+
+- 화면 밖으로 나가면 안쪽으로 옮깁니다. 꼬리는 가능한 한 대상을 가리킵니다.
+- `left-*` `right-*` 위치에 자리가 모자라면 아래쪽에 엽니다.
+- `placement="top-left"` 가 위치를 잡지 못하던 문제를 고쳤습니다.
+
 ## 1.0.25
 
 ### 고침

@@ -1,6 +1,7 @@
 .accessibleMedia {
 	margin: 0;
 	width: 100%;
+	overflow-wrap: break-word;
 }
 
 .title {

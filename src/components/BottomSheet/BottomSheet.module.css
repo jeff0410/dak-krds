@@ -30,6 +30,7 @@
 	border-radius: 16px 16px 0 0;
 	box-sizing: border-box;
 	overflow: hidden;
+	overflow-wrap: break-word;
 }
 
 .sheet:focus {

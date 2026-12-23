@@ -1,6 +1,7 @@
 .heading {
 	margin: 0;
 	font-weight: 700;
+	overflow-wrap: break-word;
 }
 
 .h1 {

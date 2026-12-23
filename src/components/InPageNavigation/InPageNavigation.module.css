@@ -5,6 +5,7 @@
 	background-color: var(--krds-color-gray-5);
 	border-radius: 6px;
 	box-sizing: border-box;
+	overflow-wrap: break-word;
 }
 
 .sticky {

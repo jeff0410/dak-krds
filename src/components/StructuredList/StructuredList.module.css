@@ -1,5 +1,6 @@
 .structuredList {
 	width: 100%;
+	overflow-wrap: break-word;
 }
 
 .title {
@@ -44,6 +45,7 @@
 	line-height: 1.6;
 	color: var(--krds-color-gray-90);
 	word-break: keep-all;
+	max-width: 100%;
 }
 
 .description {
@@ -53,6 +55,8 @@
 	line-height: 1.6;
 	color: var(--krds-color-gray-70);
 	word-break: keep-all;
+	min-width: 0;
+	max-width: 100%;
 }
 
 @media (max-width: 768px) {

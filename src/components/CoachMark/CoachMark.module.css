@@ -29,6 +29,7 @@
 	border-radius: 8px;
 	box-shadow: 0 8px 24px var(--krds-color-alpha-black50);
 	box-sizing: border-box;
+	overflow-wrap: break-word;
 }
 
 .popover:focus {

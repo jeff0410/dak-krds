@@ -20,10 +20,12 @@
 	color: var(--krds-color-gray-70);
 	font-weight: var(--krds-typo-font-weight-regular);
 	line-height: 24px;
+	overflow-wrap: anywhere;
 }
 
 .mTableItemTitle {
 	font-size: 17px;
+	overflow-wrap: anywhere;
 }
 
 .mTableEmpty {
@@ -33,4 +35,5 @@
 	padding: 40px 16px;
 	min-height: 56px;
 	color: var(--krds-color-gray-70);
+	overflow-wrap: anywhere;
 }

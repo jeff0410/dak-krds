@@ -182,6 +182,48 @@ export const 툴팁_열린상태: Story = {
 	),
 };
 
+const TOOLTIP_PLACEMENTS = [
+	"top-left",
+	"top-center",
+	"top-right",
+	"bottom-left",
+	"bottom-center",
+	"bottom-right",
+	"left-top",
+	"left-center",
+	"left-bottom",
+	"right-top",
+	"right-center",
+	"right-bottom",
+] as const;
+
+export const 툴팁_가장자리: Story = {
+	name: "툴팁 — 화면 가장자리",
+	parameters: { layout: "fullscreen" },
+	render: () => (
+		<div style={{ padding: "160px 0" }}>
+			{TOOLTIP_PLACEMENTS.map((placement) => (
+				<div
+					key={placement}
+					style={{ display: "flex", justifyContent: "space-between" }}
+				>
+					{["시작", "끝"].map((side) => (
+						<Tooltip
+							key={side}
+							placement={placement}
+							content="화면 가장자리에서도 잘리지 않고 모두 보이는 보조 설명입니다."
+						>
+							<button type="button" data-tooltip-edge={placement}>
+								{side}
+							</button>
+						</Tooltip>
+					))}
+				</div>
+			))}
+		</div>
+	),
+};
+
 const HELP_PLACEMENTS = [
 	"top-start",
 	"top",

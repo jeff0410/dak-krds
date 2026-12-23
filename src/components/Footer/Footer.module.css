@@ -2,6 +2,7 @@
 	width: 100%;
 	background-color: var(--krds-color-gray-95);
 	color: var(--krds-color-gray-30);
+	overflow-wrap: break-word;
 }
 
 .inner {
@@ -32,6 +33,8 @@
 	margin: 0;
 	font-size: 0.938rem;
 	line-height: 1.5;
+	min-width: 0;
+	max-width: 100%;
 }
 
 .contact {
@@ -49,6 +52,7 @@
 .contactValue {
 	margin: 0;
 	word-break: keep-all;
+	min-width: 0;
 }
 
 .contactLink {

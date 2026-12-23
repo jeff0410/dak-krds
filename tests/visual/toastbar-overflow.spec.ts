@@ -1,15 +1,6 @@
-import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { settle } from "./settle";
-
-const { entries } = JSON.parse(
-	readFileSync("storybook-static/index.json", "utf-8"),
-) as { entries: Record<string, { id: string; name: string }> };
-
-const storyUrl = (name: string) => {
-	const story = Object.values(entries).find((entry) => entry.name === name);
-	return `/iframe.html?id=${story?.id}&viewMode=story`;
-};
+import { storyUrl } from "./storyUrl";
 
 for (const width of [320, 390, 1280]) {
 	test(`ToastBar 가 ${width}px 화면에서 부모를 넘치지 않는다`, async ({ page }) => {
