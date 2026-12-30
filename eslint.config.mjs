@@ -7,6 +7,7 @@ export default tseslint.config(
 	{
 		ignores: [
 			"dist",
+			"vue/dist",
 			"example",
 			"node_modules",
 			"storybook-static",
@@ -48,11 +49,20 @@ export default tseslint.config(
 			ecmaVersion: 2020,
 			globals: globals.browser,
 		},
+	},
+	{
+		files: ["**/*.{ts,tsx}"],
+		ignores: ["vue/**"],
 		plugins: {
 			"react-hooks": reactHooks,
 		},
 		rules: {
 			...reactHooks.configs["recommended-latest"].rules,
+		},
+	},
+	{
+		files: ["**/*.{ts,tsx}"],
+		rules: {
 			"@typescript-eslint/no-explicit-any": "error",
 			"@typescript-eslint/no-unused-vars": [
 				"error",
