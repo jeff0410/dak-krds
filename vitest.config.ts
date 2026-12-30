@@ -10,7 +10,7 @@ export default defineConfig({
 		globals: true,
 		setupFiles: ["./src/setupTests.ts"],
 		css: true,
-		include: ["src/**/*.test.{ts,tsx}"],
+		include: ["src/**/*.test.{ts,tsx}", "vue/*.test.ts"],
 	},
 	resolve: {
 		alias: { src: resolve(__dirname, "src") },

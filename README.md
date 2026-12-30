@@ -6,6 +6,8 @@
 
 [KRDS(Korea Design System)](https://www.krds.go.kr) 디자인 원칙을 준수하는 React UI 컴포넌트 라이브러리
 
+Vue 3.5 이상에서는 [dak-krds-vue 설치 및 사용 예시](./vue/README.md)를 참고하세요. 기본 컴포넌트 14개를 제공합니다.
+
 [![npm version](https://img.shields.io/npm/v/dak-krds?color=0B50D0&label=npm)](https://www.npmjs.com/package/dak-krds)
 [![license](https://img.shields.io/npm/l/dak-krds?color=0B50D0)](./LICENSE)
 [![React](https://img.shields.io/badge/React-19+-0B50D0?logo=react&logoColor=white)](https://react.dev)
